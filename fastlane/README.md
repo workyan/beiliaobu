@@ -1,55 +1,56 @@
-# Fastlane 使用说明
+fastlane documentation
+----
 
-## 1. 前提
+# Installation
 
-- 你已在 App Store Connect 手动创建 `备料簿`
-- Xcode 中已配置可用的签名证书与 Provisioning Profile
-- 你已生成 App Store Connect API Key
+Make sure you have the latest version of the Xcode command line tools installed:
 
-## 2. 配置环境变量
-
-复制 `fastlane/.env.example` 为你自己的环境文件，至少补齐以下字段：
-
-- `APP_STORE_CONNECT_KEY_ID`
-- `APP_STORE_CONNECT_ISSUER_ID`
-- `APP_STORE_CONNECT_KEY_CONTENT`
-- `APP_STORE_CONNECT_TEAM_ID`
-- `DEVELOPER_PORTAL_TEAM_ID`
-
-如果 `APP_STORE_CONNECT_KEY_CONTENT` 放的是 base64 字符串，再将：
-
-- `APP_STORE_CONNECT_KEY_IS_BASE64=1`
-
-## 3. 常用命令
-
-上传到 TestFlight：
-
-```bash
-fastlane ios beta
+```sh
+xcode-select --install
 ```
 
-上传到 App Store Connect：
+For _fastlane_ installation instructions, see [Installing _fastlane_](https://docs.fastlane.tools/#installing-fastlane)
 
-```bash
-fastlane ios release
+# Available Actions
+
+## iOS
+
+### ios build
+
+```sh
+[bundle exec] fastlane ios build
 ```
 
-上传元数据：
+Build a signed App Store IPA with Flutter
 
-```bash
-fastlane ios metadata
+### ios beta
+
+```sh
+[bundle exec] fastlane ios beta
 ```
 
-提交审核并在通过后自动发布：
+Upload the current build to TestFlight
 
-```bash
-SUBMIT_FOR_REVIEW=1 AUTOMATIC_RELEASE=1 fastlane ios release
+### ios release
+
+```sh
+[bundle exec] fastlane ios release
 ```
 
-## 4. 版本控制
+Upload the current build to App Store Connect
 
-如需在上传时覆盖版本号，可临时指定：
+### ios metadata
 
-```bash
-APP_VERSION=1.1.1 APP_BUILD_NUMBER=3 fastlane ios beta
+```sh
+[bundle exec] fastlane ios metadata
 ```
+
+Upload only store metadata
+
+----
+
+This README.md is auto-generated and will be re-generated every time [_fastlane_](https://fastlane.tools) is run.
+
+More information about _fastlane_ can be found on [fastlane.tools](https://fastlane.tools).
+
+The documentation of _fastlane_ can be found on [docs.fastlane.tools](https://docs.fastlane.tools).

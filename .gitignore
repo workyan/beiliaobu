@@ -46,3 +46,11 @@ app.*.map.json
 
 # Nested tooling repo used for marketing asset generation
 /marketing/app-store-generator
+
+# Local fastlane secrets
+.env
+.env.*
+!.env.example
+/fastlane/.env
+/fastlane/.env.*
+!/fastlane/.env.example

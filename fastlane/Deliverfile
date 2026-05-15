@@ -1,0 +1,36 @@
+app_identifier(ENV["APP_IDENTIFIER"] || "com.prepledger.beiliaobu")
+privacy_url(
+  default: "https://workyan.github.io/beiliaobu/privacy.html"
+)
+support_url(
+  default: "https://workyan.github.io/beiliaobu/support.html"
+)
+marketing_url(
+  default: "https://workyan.github.io/beiliaobu/"
+)
+
+submit_for_review(ENV["SUBMIT_FOR_REVIEW"] == "1")
+automatic_release(ENV["AUTOMATIC_RELEASE"] == "1")
+force(true)
+run_precheck_before_submit(false)
+
+app_review_information(
+  first_name: ENV["APP_REVIEW_FIRST_NAME"],
+  last_name: ENV["APP_REVIEW_LAST_NAME"],
+  phone_number: ENV["APP_REVIEW_PHONE_NUMBER"],
+  email_address: ENV["APP_REVIEW_EMAIL"]
+)
+
+app_rating_config_path("./fastlane/metadata/app_rating_config.json") if File.exist?("./fastlane/metadata/app_rating_config.json")
+
+trade_representative_contact_information(
+  first_name: ENV["APP_REVIEW_FIRST_NAME"],
+  last_name: ENV["APP_REVIEW_LAST_NAME"],
+  address_line1: ENV["TRADE_REP_ADDRESS_LINE1"],
+  city_name: ENV["TRADE_REP_CITY"],
+  postal_code: ENV["TRADE_REP_POSTAL_CODE"],
+  country: ENV["TRADE_REP_COUNTRY"],
+  phone_number: ENV["APP_REVIEW_PHONE_NUMBER"],
+  email_address: ENV["APP_REVIEW_EMAIL"],
+  is_displayed_on_app_store: false
+) if ENV["TRADE_REP_ADDRESS_LINE1"] && ENV["TRADE_REP_CITY"] && ENV["TRADE_REP_POSTAL_CODE"] && ENV["TRADE_REP_COUNTRY"]
