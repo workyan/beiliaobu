@@ -1,0 +1,85 @@
+default_platform(:ios)
+
+platform :ios do
+  def app_store_api_key
+    return nil unless ENV["APP_STORE_CONNECT_KEY_ID"] &&
+                      ENV["APP_STORE_CONNECT_ISSUER_ID"] &&
+                      ENV["APP_STORE_CONNECT_KEY_CONTENT"]
+
+    app_store_connect_api_key(
+      key_id: ENV["APP_STORE_CONNECT_KEY_ID"],
+      issuer_id: ENV["APP_STORE_CONNECT_ISSUER_ID"],
+      key_content: ENV["APP_STORE_CONNECT_KEY_CONTENT"],
+      is_key_content_base64: ENV["APP_STORE_CONNECT_KEY_IS_BASE64"] == "1",
+      in_house: false
+    )
+  end
+
+  def built_ipa_path
+    ipa = Dir["build/ios/ipa/*.ipa"].sort.last
+    UI.user_error!("No IPA found under build/ios/ipa. Run the build lane first.") unless ipa
+
+    ipa
+  end
+
+  def truthy?(value)
+    ["1", "true", "yes"].include?(value.to_s.downcase)
+  end
+
+  desc "Build a signed App Store IPA with Flutter"
+  lane :build do |options|
+    version = options[:version] || ENV["APP_VERSION"]
+    build_number = options[:build_number] || ENV["APP_BUILD_NUMBER"]
+
+    command = ["flutter", "build", "ipa", "--release"]
+    command += ["--build-name", version] if version
+    command += ["--build-number", build_number] if build_number
+
+    sh(*command)
+  end
+
+  desc "Upload the current build to TestFlight"
+  lane :beta do |options|
+    api_key = app_store_api_key
+
+    build(options)
+
+    upload_to_testflight(
+      api_key: api_key,
+      ipa: built_ipa_path,
+      skip_waiting_for_build_processing: truthy?(ENV["SKIP_WAITING_FOR_BUILD_PROCESSING"]),
+      changelog: options[:changelog] || ENV["CHANGELOG"]
+    )
+  end
+
+  desc "Upload the current build to App Store Connect"
+  lane :release do |options|
+    api_key = app_store_api_key
+
+    build(options)
+
+    upload_to_app_store(
+      api_key: api_key,
+      ipa: built_ipa_path,
+      skip_metadata: options.key?(:skip_metadata) ? options[:skip_metadata] : true,
+      skip_screenshots: options.key?(:skip_screenshots) ? options[:skip_screenshots] : true,
+      submit_for_review: options.key?(:submit_for_review) ? options[:submit_for_review] : truthy?(ENV["SUBMIT_FOR_REVIEW"]),
+      automatic_release: options.key?(:automatic_release) ? options[:automatic_release] : truthy?(ENV["AUTOMATIC_RELEASE"]),
+      force: true,
+      run_precheck_before_submit: false
+    )
+  end
+
+  desc "Upload only store metadata"
+  lane :metadata do
+    api_key = app_store_api_key
+
+    upload_to_app_store(
+      api_key: api_key,
+      skip_binary_upload: true,
+      skip_screenshots: true,
+      force: true,
+      run_precheck_before_submit: false
+    )
+  end
+end

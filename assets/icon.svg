@@ -1,0 +1,19 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1024" height="1024" rx="232" fill="#F7F1E3"/>
+  <rect x="148" y="148" width="728" height="728" rx="188" fill="url(#bgGlow)"/>
+  <path d="M274 302C274 276.595 294.595 256 320 256H626C639.261 256 652.003 261.268 661.381 270.646L742.354 351.619C751.732 360.997 757 373.739 757 387V704C757 729.405 736.405 750 711 750H320C294.595 750 274 729.405 274 704V302Z" fill="#3B2A21"/>
+  <path d="M626 256V343C626 368.405 646.595 389 672 389H757" fill="#5A4032"/>
+  <rect x="342" y="422" width="214" height="48" rx="24" fill="#F7F1E3" fill-opacity="0.92"/>
+  <rect x="342" y="504" width="268" height="48" rx="24" fill="#F7F1E3" fill-opacity="0.92"/>
+  <rect x="342" y="586" width="190" height="48" rx="24" fill="#F7F1E3" fill-opacity="0.92"/>
+  <circle cx="668" cy="608" r="122" fill="#7CB342"/>
+  <path d="M668 539C628.294 539 596 571.294 596 611C596 650.706 628.294 683 668 683C707.706 683 740 650.706 740 611C740 571.294 707.706 539 668 539ZM670.973 651.4C654.353 632.4 635.647 620.427 615 615.613C649.84 598.373 689.88 587.333 718 583.84C706.88 608.373 692.373 631.56 670.973 651.4Z" fill="#F7F1E3"/>
+  <path d="M639 634C660.413 608.987 689.907 591.987 727 583" stroke="#F7F1E3" stroke-width="26" stroke-linecap="round"/>
+  <rect x="228" y="228" width="568" height="568" rx="156" stroke="white" stroke-opacity="0.18" stroke-width="8"/>
+  <defs>
+    <radialGradient id="bgGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(512 512) rotate(90) scale(364)">
+      <stop stop-color="#FFF7EA"/>
+      <stop offset="1" stop-color="#E9DDC4"/>
+    </radialGradient>
+  </defs>
+</svg>
