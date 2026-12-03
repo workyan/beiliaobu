@@ -54,3 +54,6 @@ app.*.map.json
 /fastlane/.env
 /fastlane/.env.*
 !/fastlane/.env.example
+
+# Fastlane reports
+/fastlane/report.xml
